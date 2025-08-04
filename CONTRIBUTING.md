@@ -1,39 +1,91 @@
-# Contributing to Web Scrapper
+# Contributing to WebScraper Pro
 
-Thank you for considering contributing to Web Scrapper! Contributions are welcome from everyone.
+Thank you for considering contributing to WebScraper Pro! We welcome contributions from everyone and appreciate your interest in making our professional web scraping platform even better.
 
-## How to Contribute
+## 🤝 How to Contribute
 
-If you'd like to contribute to Web Scrapper, please follow these steps:
+### 1. Fork & Clone
 
-1. Fork the repository and clone it to your local machine.
-2. Create a new branch for your contribution:
-     <br><br>
-   ```
-   git checkout -b feature/my-contribution
-   ```
-4. Make your changes and commit them:
-   <br><br>
-   ```
-   git commit -m "Add your commit message here"
-   ```
-5. Push your changes to your fork:
-    <br><br>
-   ```
-   git push origin feature/my-contribution
-   ```
-6. Open a pull request against the `main` branch of the original repository.
+```bash
+git clone https://github.com/Promto-ai/WebScraper-Pro.git
+cd WebScraper-Pro
+```
 
-## Reporting Issues
+### 2. Create Feature Branch
 
-If you encounter any issues while using Web Scrapper, please feel free to report them in the [Issues](https://github.com/madhurimarawat/Web-Scrapper-Functions/issues) section of this repository. When reporting issues, please provide as much detail as possible, including steps to reproduce the issue and any error messages you may have encountered.
+```bash
+git checkout -b feature/amazing-feature
+```
 
-## Code of Conduct
+### 3. Make Changes
 
-Please note that Web Scrapper has a [Code of Conduct](https://github.com/madhurimarawat/Web-Scrapper-Functions/blob/main/CODE_OF_CONDUCT.md) that all contributors are expected to adhere to. By participating in this project, you agree to abide by its terms.
+- Follow our coding standards
+- Add tests if applicable
+- Update documentation as needed
 
-## Get in Touch
+### 4. Commit Changes
 
-If you have any questions or need further assistance, don't hesitate to reach out to me via email: rawatmadhurima@gmail.com.
+```bash
+git commit -m "feat: add amazing new feature"
+```
 
-Happy contributing!
+### 5. Push & Create PR
+
+```bash
+git push origin feature/amazing-feature
+```
+
+Then open a Pull Request against the `main` branch.
+
+## 🐛 Reporting Issues
+
+Found a bug or have a feature request? Please report it in our [Issues](https://github.com/Promto-ai/WebScraper-Pro/issues) section.
+
+**When reporting issues, please include:**
+
+- Detailed description of the problem
+- Steps to reproduce the issue
+- Expected vs actual behavior
+- Screenshots (if applicable)
+- Environment details (OS, Python version, etc.)
+
+## 📋 Development Guidelines
+
+### Code Style
+
+- Follow PEP 8 for Python code
+- Use meaningful variable and function names
+- Add docstrings to functions and classes
+- Keep functions focused and modular
+
+### Commit Messages
+
+Use conventional commit format:
+
+- `feat:` for new features
+- `fix:` for bug fixes
+- `docs:` for documentation changes
+- `style:` for formatting changes
+- `refactor:` for code refactoring
+
+## 🛡️ Code of Conduct
+
+Please read and follow our [Code of Conduct](CODE_OF_CONDUCT.md). We are committed to providing a welcoming and inclusive environment for all contributors.
+
+## 💬 Get in Touch
+
+Have questions? Need help getting started?
+
+- **Issues:** [GitHub Issues](https://github.com/Promto-ai/WebScraper-Pro/issues)
+- **Discussions:** [GitHub Discussions](https://github.com/Promto-ai/WebScraper-Pro/discussions)
+- **Email:** support@promto.ai
+
+## 🙏 Recognition
+
+All contributors will be recognized in our README file. We appreciate every contribution, no matter how small!
+
+---
+
+**Developed by Harsha.P** | **© 2024 Promto.ai**
+
+Happy contributing! 🚀

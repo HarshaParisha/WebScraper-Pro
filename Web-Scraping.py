@@ -498,16 +498,27 @@ def download_button_PDF():
     try:
         if os.path.exists(ZIP_PDF_FILENAME):
             with open(ZIP_PDF_FILENAME, "rb") as f:
-                st.download_button(
-                    "Download PDF ZIP",
-                    f,
-                    file_name=f"{domain_name.capitalize()}_Zip_File_PDF.zip",
-                    mime="application/zip",
-                )
+                st.markdown("""
+                    <div class="section-title">
+                        <i class="fas fa-download section-icon"></i>
+                        Download Ready
+                    </div>
+                """, unsafe_allow_html=True)
+                
+                col1, col2, col3 = st.columns([1, 2, 1])
+                with col2:
+                    st.download_button(
+                        "Download PDF Archive",
+                        f,
+                        file_name=f"{domain_name.capitalize()}_PDFs.zip",
+                        mime="application/zip",
+                        help="Download all extracted PDF files as a ZIP archive"
+                    )
+                st.success("PDF files are ready for download")
         else:
-            st.write("No PDF files available for download.")
+            st.warning("No PDF files found on this website")
     except Exception as e:
-        st.write(f"An error occurred while preparing the ZIP file: {e}")
+        st.error(f"Error preparing download: {e}")
 
 
 # Function 9
@@ -602,16 +613,29 @@ def download_Image(link, name):
 # Button to Download Zip File which contains Images Downloaded
 def download_button_Image():
     try:
-        with open("Zip_File_Image.zip", "rb") as f:
-            st.download_button(
-                "Download ZIP",
-                f,
-                file_name=domain_name.capitalize() + "_Zip_File_Image.zip",
-                mime="application/zip",
-            )
-
-    except:
-        st.write("Website has No Image Files.")
+        if os.path.exists("Zip_File_Image.zip"):
+            with open("Zip_File_Image.zip", "rb") as f:
+                st.markdown("""
+                    <div class="section-title">
+                        <i class="fas fa-download section-icon"></i>
+                        Download Ready
+                    </div>
+                """, unsafe_allow_html=True)
+                
+                col1, col2, col3 = st.columns([1, 2, 1])
+                with col2:
+                    st.download_button(
+                        "Download Image Archive",
+                        f,
+                        file_name=f"{domain_name.capitalize()}_Images.zip",
+                        mime="application/zip",
+                        help="Download all extracted images as a ZIP archive"
+                    )
+                st.success("Image files are ready for download")
+        else:
+            st.warning("No image files found on this website")
+    except Exception as e:
+        st.error(f"Error preparing download: {e}")
 
 
 # Function 11
@@ -738,28 +762,51 @@ def remove_files(fname):
 def user_input():
     global link, domain_name  # Declare link and domain_name as global variables
 
-    # Getting Input from User
+    # Initialize variables
+    link = ""
+    domain_name = ""
+
+    # Getting Input from User with professional styling
     try:
-        link = st.text_input("Enter Website Link")
+        link = st.text_input(
+            "",
+            placeholder="https://example.com",
+            help="Enter a valid website URL to start scraping",
+            label_visibility="collapsed"
+        )
 
-        # Parse the URL
-        parsed_url = urlparse(link)
+        if link and link.strip():
+            # Parse the URL
+            parsed_url = urlparse(link)
+            
+            if parsed_url.netloc:
+                # Split the domain by dots and get the first part
+                domain_parts = parsed_url.netloc.split(".")
+                
+                # Handle different domain formats
+                if len(domain_parts) >= 2:
+                    if domain_parts[0] == "www":
+                        domain_name = domain_parts[1] if len(domain_parts) > 1 else domain_parts[0]
+                    else:
+                        domain_name = domain_parts[0]
+                else:
+                    domain_name = domain_parts[0] if domain_parts else "unknown"
 
-        # Split the domain by dots and get the first part
-        # For name after https
-        domain_name = parsed_url.netloc.split(".")[0]
-
-        # If the Website has www in the start instead of domain name
-        if domain_name == "www":
-            domain_name = parsed_url.netloc.split(".")[1]
-
-        st.write("Domain Name:", domain_name.capitalize())
+                # Display domain info with professional formatting
+                st.markdown(f"""
+                    <div class="domain-display">
+                        <i class="fas fa-server"></i> Domain: {domain_name.capitalize()}
+                    </div>
+                """, unsafe_allow_html=True)
+            else:
+                st.error("Please provide a valid URL with proper domain format")
+                return None, None
 
         return link, domain_name
 
     except Exception as e:
-        st.write("Please Give Valid URL")
-        st.write(f"Error: {e}")
+        st.error(f"URL parsing error: {str(e)}")
+        return None, None
 
 
 # Main Function for Code execution
@@ -814,40 +861,456 @@ def main(utility):
         fname = "Zip_File_Image.zip"
         remove_files(fname)
 
-    # For Closing Button
-    # Function to handle app closure and file removal
-    # Check a condition to close the app
-
+    # Application closure section
     try:
-
-        if st.button("Close App"):
-            st.experimental_clear_cache()
-
-            # Close the app
-            st.stop()
+        st.markdown("""
+            <div style="border-top: 1px solid var(--border-color); margin-top: 3rem; padding-top: 2rem;">
+                <div class="section-title" style="text-align: center;">
+                    <i class="fas fa-power-off section-icon"></i>
+                    Application Control
+                </div>
+            </div>
+        """, unsafe_allow_html=True)
+        
+        col1, col2, col3 = st.columns([1, 1, 1])
+        with col2:
+            if st.button("Close Application", help="Close the application and clear cache"):
+                st.success("Application closed successfully")
+                st.experimental_clear_cache()
+                st.stop()
 
     except:
         pass
 
 
-# Function to include background image and opacity
-def display_background_image(url, opacity):
+# Function to apply professional dark theme styling
+def apply_professional_dark_theme():
     """
-    Displays a background image with a specified opacity on the web app using CSS.
-
-    Args:
-    - url (str): URL of the background image.
-    - opacity (float): Opacity level of the background image.
+    Applies professional dark theme inspired by modern web applications
     """
-    # Set background image using HTML and CSS
     st.markdown(
-        f"""
+        """
         <style>
-            body {{
-                background: url('{url}') no-repeat center center fixed;
-                background-size: cover;
-                opacity: {opacity};
-            }}
+            /* Import Professional Fonts */
+            @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+            @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+            
+            /* Root Variables */
+            :root {
+                --primary-bg: #0a0a0a;
+                --secondary-bg: #111111;
+                --card-bg: #1a1a1a;
+                --border-color: #333333;
+                --accent-color: #00d4ff;
+                --accent-hover: #00b8e6;
+                --text-primary: #ffffff;
+                --text-secondary: #b3b3b3;
+                --text-muted: #666666;
+                --success-color: #00ff88;
+                --warning-color: #ffaa00;
+                --error-color: #ff4444;
+                --shadow-light: rgba(0, 212, 255, 0.1);
+                --shadow-heavy: rgba(0, 0, 0, 0.5);
+            }
+            
+            /* Global Styling */
+            .stApp {
+                background: var(--primary-bg);
+                color: var(--text-primary);
+                font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            }
+            
+            /* Hide Streamlit Elements */
+            #MainMenu {visibility: hidden;}
+            footer {visibility: hidden;}
+            header {visibility: hidden;}
+            .stDeployButton {visibility: hidden;}
+            
+            /* Main Container */
+            .main {
+                padding: 0;
+                max-width: 100%;
+            }
+            
+            .block-container {
+                padding: 2rem 1rem;
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+            
+            /* Header Section */
+            .header-section {
+                background: linear-gradient(135deg, var(--secondary-bg) 0%, var(--card-bg) 100%);
+                border: 1px solid var(--border-color);
+                border-radius: 20px;
+                padding: 3rem 2rem;
+                margin-bottom: 2rem;
+                text-align: center;
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .header-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 2px;
+                background: linear-gradient(90deg, var(--accent-color), var(--success-color), var(--accent-color));
+            }
+            
+            .main-title {
+                font-family: 'Poppins', sans-serif;
+                font-size: 3.5rem;
+                font-weight: 800;
+                color: var(--text-primary);
+                margin-bottom: 2rem;
+                letter-spacing: -0.02em;
+                position: relative;
+                padding-bottom: 1rem;
+            }
+            
+            .main-title::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 120px;
+                height: 3px;
+                background: linear-gradient(90deg, var(--accent-color), var(--success-color));
+                border-radius: 2px;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+                color: var(--text-secondary);
+                font-weight: 400;
+                line-height: 1.6;
+                max-width: 900px;
+                margin: 2.5rem auto 0;
+                text-align: center;
+                padding: 1.5rem 2rem 0;
+                position: relative;
+                display: block;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            /* Input Sections */
+            .input-section {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 2rem;
+                margin-bottom: 2rem;
+                box-shadow: 0 8px 24px var(--shadow-heavy);
+            }
+            
+            .section-title {
+                font-family: 'Poppins', sans-serif;
+                font-size: 1.3rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .section-icon {
+                width: 20px;
+                height: 20px;
+                color: var(--accent-color);
+            }
+            
+            /* Streamlit Input Overrides */
+            .stTextInput > div > div > input {
+                background: var(--secondary-bg) !important;
+                border: 2px solid var(--border-color) !important;
+                border-radius: 12px !important;
+                padding: 1rem 1.5rem !important;
+                font-size: 1rem !important;
+                font-weight: 500 !important;
+                color: var(--text-primary) !important;
+                transition: all 0.3s ease !important;
+                font-family: 'JetBrains Mono', monospace !important;
+            }
+            
+            .stTextInput > div > div > input:focus {
+                border-color: var(--accent-color) !important;
+                box-shadow: 0 0 0 3px var(--shadow-light) !important;
+                outline: none !important;
+            }
+            
+            .stTextInput > div > div > input::placeholder {
+                color: var(--text-muted) !important;
+            }
+            
+            /* Select Box Styling */
+            .stSelectbox > div > div > select {
+                background: var(--secondary-bg) !important;
+                border: 2px solid var(--border-color) !important;
+                border-radius: 12px !important;
+                padding: 1rem 1.5rem !important;
+                font-size: 1rem !important;
+                font-weight: 500 !important;
+                color: var(--text-primary) !important;
+                transition: all 0.3s ease !important;
+            }
+            
+            .stSelectbox > div > div > select:focus {
+                border-color: var(--accent-color) !important;
+                box-shadow: 0 0 0 3px var(--shadow-light) !important;
+                outline: none !important;
+            }
+            
+            /* Button Styling */
+            .stButton > button {
+                background: linear-gradient(135deg, var(--accent-color) 0%, var(--accent-hover) 100%) !important;
+                color: var(--primary-bg) !important;
+                border: none !important;
+                border-radius: 12px !important;
+                padding: 0.875rem 2rem !important;
+                font-size: 1rem !important;
+                font-weight: 600 !important;
+                font-family: 'Poppins', sans-serif !important;
+                transition: all 0.3s ease !important;
+                box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3) !important;
+                letter-spacing: 0.025em !important;
+                position: relative !important;
+                overflow: hidden !important;
+            }
+            
+            .stButton > button:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 24px rgba(0, 212, 255, 0.4) !important;
+            }
+            
+            .stButton > button:active {
+                transform: translateY(0) !important;
+            }
+            
+            /* Download Button Styling */
+            .stDownloadButton > button {
+                background: linear-gradient(135deg, var(--success-color) 0%, #00cc77 100%) !important;
+                color: var(--primary-bg) !important;
+                border: none !important;
+                border-radius: 12px !important;
+                padding: 0.875rem 2rem !important;
+                font-size: 1rem !important;
+                font-weight: 600 !important;
+                font-family: 'Poppins', sans-serif !important;
+                transition: all 0.3s ease !important;
+                box-shadow: 0 4px 16px rgba(0, 255, 136, 0.3) !important;
+            }
+            
+            .stDownloadButton > button:hover {
+                transform: translateY(-2px) !important;
+                box-shadow: 0 8px 24px rgba(0, 255, 136, 0.4) !important;
+            }
+            
+            /* Status Messages */
+            .stSuccess {
+                background: rgba(0, 255, 136, 0.1) !important;
+                border: 1px solid var(--success-color) !important;
+                border-radius: 12px !important;
+                color: var(--success-color) !important;
+            }
+            
+            .stError {
+                background: rgba(255, 68, 68, 0.1) !important;
+                border: 1px solid var(--error-color) !important;
+                border-radius: 12px !important;
+                color: var(--error-color) !important;
+            }
+            
+            .stWarning {
+                background: rgba(255, 170, 0, 0.1) !important;
+                border: 1px solid var(--warning-color) !important;
+                border-radius: 12px !important;
+                color: var(--warning-color) !important;
+            }
+            
+            .stInfo {
+                background: rgba(0, 212, 255, 0.1) !important;
+                border: 1px solid var(--accent-color) !important;
+                border-radius: 12px !important;
+                color: var(--accent-color) !important;
+            }
+            
+            /* Feature Cards */
+            .feature-card {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 2rem;
+                margin: 1rem 0;
+                box-shadow: 0 4px 16px var(--shadow-heavy);
+                transition: all 0.3s ease;
+            }
+            
+            .feature-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 8px 32px var(--shadow-heavy);
+                border-color: var(--accent-color);
+            }
+            
+            .feature-title {
+                font-family: 'Poppins', sans-serif;
+                font-size: 1.2rem;
+                font-weight: 600;
+                color: var(--text-primary);
+                margin-bottom: 1rem;
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .feature-list {
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            
+            .feature-item {
+                display: flex;
+                align-items: center;
+                gap: 0.75rem;
+                padding: 0.5rem 0;
+                color: var(--text-secondary);
+                font-weight: 500;
+            }
+            
+            .feature-item::before {
+                content: '▶';
+                color: var(--accent-color);
+                font-size: 0.8rem;
+            }
+            
+            /* Domain Display */
+            .domain-display {
+                background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+                color: var(--primary-bg);
+                padding: 1rem 2rem;
+                border-radius: 12px;
+                margin: 1rem 0;
+                text-align: center;
+                font-weight: 600;
+                font-family: 'JetBrains Mono', monospace;
+                box-shadow: 0 4px 16px rgba(0, 212, 255, 0.3);
+            }
+            
+            /* Results Section */
+            .results-section {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 2rem;
+                margin-top: 2rem;
+                box-shadow: 0 8px 24px var(--shadow-heavy);
+            }
+            
+            /* Responsive Design */
+            @media (max-width: 768px) {
+                .header-section {
+                    padding: 2rem 1rem;
+                }
+                
+                .main-title {
+                    font-size: 2.5rem;
+                }
+                
+                .input-section {
+                    padding: 1.5rem;
+                }
+                
+                .feature-card {
+                    padding: 1.5rem;
+                }
+            }
+            
+            /* Scrollbar Styling */
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            
+            ::-webkit-scrollbar-track {
+                background: var(--secondary-bg);
+            }
+            
+            ::-webkit-scrollbar-thumb {
+                background: var(--border-color);
+                border-radius: 4px;
+            }
+            
+            ::-webkit-scrollbar-thumb:hover {
+                background: var(--accent-color);
+            }
+            
+            /* Professional Footer */
+            .developer-footer {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+                border-radius: 16px;
+                padding: 1.5rem;
+                margin-top: 3rem;
+                text-align: center;
+                box-shadow: 0 4px 16px var(--shadow-heavy);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .developer-footer::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+            }
+            
+            .developer-credit {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: var(--text-muted);
+                letter-spacing: 0.5px;
+                position: relative;
+                display: inline-block;
+            }
+            
+            .developer-name {
+                color: var(--accent-color);
+                font-weight: 600;
+                font-family: 'Poppins', sans-serif;
+                letter-spacing: 0.025em;
+            }
+            
+            .developer-credit::before {
+                content: '⚡';
+                margin-right: 0.5rem;
+                color: var(--success-color);
+                font-size: 0.8rem;
+            }
+            
+            .developer-credit::after {
+                content: '';
+                position: absolute;
+                bottom: -3px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 1px;
+                background: var(--accent-color);
+                transition: width 0.3s ease;
+            }
+            
+            .developer-footer:hover .developer-credit::after {
+                width: 100%;
+            }
         </style>
         """,
         unsafe_allow_html=True,
@@ -857,49 +1320,151 @@ def display_background_image(url, opacity):
 # Running the main function
 if __name__ == "__main__":
 
-    # Setting the page title
-    # This title will only be visible when running the app locally.
-    # In the deployed app, the title will be displayed as "Title - Streamlit," where "Title" is the one we provide.
-    # If we don't set the title, it will default to "Streamlit"
-    st.set_page_config(page_title="Web Scraper")
-
-    # Call function to display the background image with opacity
-    display_background_image(
-        "https://analyticsdrift.com/wp-content/uploads/2022/12/web-scraping-tools.jpg",
-        0.8,
+    # Setting the page title and layout
+    st.set_page_config(
+        page_title="WebScraper Pro | Professional Web Scraping Platform", 
+        page_icon="⚡",
+        layout="wide",
+        initial_sidebar_state="collapsed"
     )
 
-    # Adding Title
-    st.title("Web Scraper")
+    # Apply professional dark theme
+    apply_professional_dark_theme()
 
-    # Adding Subheader
-    st.subheader("Web Scraper for all Web Scraping Functionalities")
+    # Header Section
+    st.markdown('''
+        <div class="header-section">
+            <h1 class="main-title">WebScraper Pro</h1>
+            <p class="subtitle">Professional web scraping platform for extracting text, images, and PDFs with enterprise-grade tools</p>
+        </div>
+    ''', unsafe_allow_html=True)
 
-    # For writing Text we use text function
-    st.text("Enter Website Link and Get all Web Scraping Functions for it.")
+    # Main Content Layout
+    col1, col2 = st.columns([2, 1], gap="large")
+    
+    with col1:
+        # URL Input Section
+        st.markdown('''
+            <div class="input-section">
+                <div class="section-title">
+                    <i class="fas fa-globe section-icon"></i>
+                    Website URL Configuration
+                </div>
+            </div>
+        ''', unsafe_allow_html=True)
+        
+        # URL Input
+        user_input()
+        
+        # Operation Selection Section
+        st.markdown('''
+            <div class="input-section">
+                <div class="section-title">
+                    <i class="fas fa-cogs section-icon"></i>
+                    Scraping Operations
+                </div>
+            </div>
+        ''', unsafe_allow_html=True)
+        
+        # Create organized operation categories
+        operation_categories = {
+            "Text Extraction": [
+                "Embedded Links",
+                "Main Website Text Data",
+                "Main Website Text Data along with Embedded Links Text Data",
+                "Complete Website Text Data",
+            ],
+            "PDF Processing": [
+                "Extract Text from PDF Link",
+                "Main Website PDF Data along with Embedded Links PDF Data",
+                "Complete Website PDF Data",
+                "Complete Website Text and PDF Data",
+            ],
+            "File Downloads": [
+                "Download PDF Files From Main Website",
+                "Download All PDF Files From Website",
+                "Download Image Files From Main Website",
+                "Download All Image Files From Website",
+            ]
+        }
+        
+        # Flatten all operations for selectbox
+        all_operations = []
+        for category, ops in operation_categories.items():
+            all_operations.extend(ops)
+        
+        # Operation selection
+        utility = st.selectbox(
+            "Select scraping operation:",
+            all_operations,
+            help="Choose the type of web scraping operation you want to perform"
+        )
+    
+    with col2:
+        # Features Panel
+        st.markdown("""
+            <div class="feature-card">
+                <div class="feature-title">
+                    <i class="fas fa-rocket"></i>
+                    Platform Features
+                </div>
+                <ul class="feature-list">
+                    <li class="feature-item">Extract embedded links</li>
+                    <li class="feature-item">Scrape text content</li>
+                    <li class="feature-item">Process PDF files</li>
+                    <li class="feature-item">Download images</li>
+                    <li class="feature-item">Batch processing</li>
+                    <li class="feature-item">Deep web crawling</li>
+                </ul>
+            </div>
+        """, unsafe_allow_html=True)
+        
+        # Status Panel
+        st.markdown("""
+            <div class="feature-card">
+                <div class="feature-title">
+                    <i class="fas fa-chart-line"></i>
+                    Processing Status
+                </div>
+                <div class="feature-item">Ready for operation</div>
+                <div class="feature-item">Waiting for URL input</div>
+            </div>
+        """, unsafe_allow_html=True)
 
-    # Taking User Input
-    user_input()
-
-    # First argument takes the title of the Selection Box
-    # Second argument takes options
-    utility = st.selectbox(
-        "Utility: ",
-        [
-            "Embedded Links",
-            "Main Website Text Data",
-            "Main Website Text Data along with Embedded Links Text Data",
-            "Complete Website Text Data",
-            "Extract Text from PDF Link",
-            "Main Website PDF Data along with Embedded Links PDF Data",
-            "Complete Website PDF Data",
-            "Complete Website Text and PDF Data",
-            "Download PDF Files From Main Website",
-            "Download All PDF Files From Website",
-            "Download Image Files From Main Website",
-            "Download All Image Files From Website",
-        ],
-    )
-
-    # Call main function to run the app
-    main(utility)
+    # Process the selected operation
+    if 'link' in globals() and link and link.strip():
+        st.markdown('''
+            <div class="results-section">
+                <div class="section-title">
+                    <i class="fas fa-chart-bar section-icon"></i>
+                    Processing Results
+                </div>
+            </div>
+        ''', unsafe_allow_html=True)
+        
+        # Add processing indicator
+        with st.spinner(f"Processing {utility}..."):
+            main(utility)
+    else:
+        # Show startup message
+        st.markdown("""
+            <div class="results-section">
+                <div class="section-title">
+                    <i class="fas fa-info-circle section-icon"></i>
+                    Getting Started
+                </div>
+                <p style="color: var(--text-secondary); text-align: center; padding: 2rem;">
+                    Enter a website URL above to begin scraping operations.<br>
+                    Once you provide a valid URL, select an operation and view results here.
+                </p>
+            </div>
+        """, unsafe_allow_html=True)
+    
+    # Professional Developer Footer
+    st.markdown("""
+        <div class="developer-footer">
+            <div class="developer-credit">
+                Developed by <span class="developer-name">Harsha.P</span>
+            </div>
+        </div>
+    """, unsafe_allow_html=True)

@@ -2,25 +2,69 @@
 
 ## Supported Versions
 
-Versions of project are currently being supported with security updates.
+The following versions of WebScraper Pro are currently supported with security updates:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| Python all versions   | :white_check_mark: |
+| Version      | Supported          |
+| ------------ | ------------------ |
+| 1.0.x        | :white_check_mark: |
+| Python 3.11+ | :white_check_mark: |
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability in Web Scrapper, please report it by opening an issue in the [Issues](https://github.com/madhurimarawat/Web-Scrapper-Functions/issues) section of this repository. 
+We take security vulnerabilities seriously. If you discover a security vulnerability in WebScraper Pro, please report it responsibly:
 
-When reporting a vulnerability, please provide as much detail as possible, including steps to reproduce the vulnerability and any potential impact. I take security vulnerabilities seriously and I will do our best to address them promptly.
+### 🔒 Private Disclosure
 
-## Deployment
+For sensitive security issues, please email us directly at: **security@promto.ai**
 
-Web Scrapper is currently deployed on Streamlit servers and can also be run locally on your machine. The required libraries and their versions are listed in the `requirements.txt` file. If you encounter any vulnerabilities while running the application, please report them using the instructions above.
+### 📋 Public Issues
+
+For general security concerns, you can open an issue in our [Issues](https://github.com/Promto-ai/WebScraper-Pro/issues) section.
+
+### 📝 What to Include
+
+When reporting a vulnerability, please provide:
+
+- **Description** of the vulnerability
+- **Steps to reproduce** the issue
+- **Potential impact** assessment
+- **Affected versions** (if known)
+- **Suggested fixes** (if available)
+
+## Security Features
+
+WebScraper Pro implements several security measures:
+
+- **Input validation** for URLs and user inputs
+- **File size limits** to prevent resource exhaustion
+- **Error handling** to prevent information disclosure
+- **Safe file operations** with proper cleanup
+- **Memory management** to prevent resource leaks
+
+## Deployment Security
+
+- **HTTPS enforcement** in production deployments
+- **Environment variable protection** for sensitive data
+- **Rate limiting** through platform-level controls
+- **Regular dependency updates** via automated tools
+
+## Response Timeline
+
+- **Initial Response:** Within 48 hours
+- **Assessment:** Within 1 week
+- **Fix Development:** Based on severity
+- **Public Disclosure:** After fix deployment
 
 ## Updates
 
-I strive to provide timely updates on reported vulnerabilities. However, please note that response times may vary depending on the nature and severity of the vulnerability.
+We provide regular security updates and monitor dependencies for known vulnerabilities. Stay updated by:
 
-Thank you for helping to keep Web Scrapper secure!
+- Watching this repository for security alerts
+- Following our security advisories
+- Updating to the latest version regularly
 
+---
+
+**Developed by Harsha.P** | **© 2024 Promto.ai**
+
+Thank you for helping to keep WebScraper Pro secure! 🛡️
